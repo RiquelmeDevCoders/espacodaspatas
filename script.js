@@ -13,6 +13,8 @@ const FOTOS = [
   ['laco-vermelho', 'Fofura de laço', 'Banho e tosa', 'DhNYzkexE09', 'Cachorro branco e caramelo com laço vermelho'],
   ['tosa-verao', 'Tosa verão', 'Com bandana e tudo', 'DhDnbsBiEQB', 'Cachorro caramelo com bandana'],
 ];
+// Contagem de cliques (Supabase da Krow). A chave é pública: só consegue somar, não ler.
+const CONTA = { site: 'espaco-das-patas', url: 'https://tsysustoykoudcijjdgd.supabase.co/rest/v1/rpc/registrar_site', chave: 'sb_publishable_VPpQX6xpudNz8G8DfQ_a_w_WVq4W4vJ' };
 // ===============================================================
 
 const $ = id => document.getElementById(id);
@@ -89,4 +91,33 @@ const olho = new IntersectionObserver(es => {
   $('fixo').classList.toggle('ver', !visiveis.size);
 });
 [$('inicio'), $('agendar')].forEach(x => olho.observe(x));
+
+// ---------- contagem anônima de cliques ----------
+const simples = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 30);
+function contar(acao, detalhe) {
+  if (/^(localhost|127\.)|claude/.test(location.hostname)) return; // testes não entram na conta
+  fetch(CONTA.url, { method: 'POST', keepalive: true, headers: { apikey: CONTA.chave, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_site: CONTA.site, p_acao: acao, p_detalhe: detalhe || null }) }).catch(() => {});
+}
+// uma visita por aba
+let jaContou = false;
+try { jaContou = sessionStorage.getItem('visita'); sessionStorage.setItem('visita', '1'); } catch {}
+if (!jaContou) contar('visita');
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]');
+  if (!a) return;
+  const h = a.href;
+  if (a.id === 'enviar') {
+    contar('agendar', 'formulario');
+    new FormData(form).getAll('serv').forEach(s => contar('servico', simples(s)));
+  } else if (h.includes('wa.me/')) contar('agendar', 'rodape');
+  else if (h.includes('krowmobile.shop')) contar('krow', 'achados-pet');
+  else if (h.includes('instagram.com/krowmobile_')) contar('krow', 'instagram');
+  else if (h.includes('instagram.com/reel/')) contar('instagram', 'reel');
+  else if (h.includes('instagram.com/espaco_das_patas')) contar('instagram', 'perfil');
+  else if (h.includes('maps.google')) contar('mapa');
+  else if (h.startsWith('tel:')) contar('telefone');
+  else if ((a.dataset.servico || '').startsWith('Pacote')) contar('pacote', simples(a.dataset.servico.slice(7)));
+});
 }

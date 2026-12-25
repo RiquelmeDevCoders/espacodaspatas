@@ -103,7 +103,7 @@ tr.hoje>*{background:var(--ceu);color:var(--noite);font-weight:700;border-color:
 
 .krow{background:#5b21b6;color:#fff;padding-block:clamp(48px,6vw,72px) 0;overflow:hidden}
 .krow .faixa{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,6vw,84px);align-items:center}
-.rex{width:clamp(190px,24vw,290px);align-self:end;margin-bottom:-46px}
+.rex{width:clamp(230px,28vw,350px);align-self:end;margin-bottom:-4px}
 .krow .faixa>div{padding-bottom:clamp(48px,6vw,72px)}
 .parceria{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-weight:600;margin-bottom:18px}
 .krow h2+p{margin-top:14px;font-size:1.14rem;max-width:34em}
@@ -111,6 +111,7 @@ tr.hoje>*{background:var(--ceu);color:var(--noite);font-weight:700;border-color:
 footer{background:var(--azul);color:#fff;padding-block:36px}
 footer .faixa{display:flex;flex-wrap:wrap;gap:18px 44px;align-items:center}
 footer a{display:inline-block;padding:5px 0}footer p a{margin-right:20px}footer p:last-child a{margin:0;font-weight:700}
+footer .conta{flex-basis:100%;font-size:.95rem}
 .fixo{display:none}
 
 @media(max-width:860px){
