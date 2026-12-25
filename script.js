@@ -95,7 +95,9 @@ const olho = new IntersectionObserver(es => {
 // ---------- contagem anônima de cliques ----------
 const simples = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 30);
 function contar(acao, detalhe) {
-  if (/^(localhost|127\.)|claude/.test(location.hostname)) return; // testes não entram na conta
+  // testes, prévias da Vercel e robôs não entram na conta
+  if (/^(localhost|127\.)|claude|-projects\.vercel\.app$/.test(location.hostname)) return;
+  if (navigator.webdriver || /headless|bot|crawl|spider|vercel|lighthouse/i.test(navigator.userAgent)) return;
   fetch(CONTA.url, { method: 'POST', keepalive: true, headers: { apikey: CONTA.chave, 'Content-Type': 'application/json' },
     body: JSON.stringify({ p_site: CONTA.site, p_acao: acao, p_detalhe: detalhe || null }) }).catch(() => {});
 }
