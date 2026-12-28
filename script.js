@@ -8,7 +8,6 @@ const FOTOS = [
   ['linguinha', 'Linguinha de fora', 'Pronto pro Natal', 'DhWPSeeiP7A', 'Cachorro peludo com a língua de fora'],
   ['shih-tzu', 'Laço de Papai Noel', 'Banho e tosa', 'DhF0eTfi5JT', 'Shih-tzu com laço de Papai Noel'],
   ['luna', 'Luna', 'Banho com lacinho', 'DhDnJVeCvC9', 'Luna, spitz branca, sorrindo'],
-  ['tosa-casaco', 'Tosa casaco', 'Tosado e tranquilo', 'DhQwCugCqrl', 'Cachorro branco apoiando o rosto na mão do tosador'],
   ['branquinho', 'Sorriso aberto', 'Depois da tosa', 'DhQwH80i0f-', 'Cachorro branco sorrindo na mesa de tosa'],
   ['laco-vermelho', 'Fofura de laço', 'Banho e tosa', 'DhNYzkexE09', 'Cachorro branco e caramelo com laço vermelho'],
   ['tosa-verao', 'Tosa verão', 'Com bandana e tudo', 'DhDnbsBiEQB', 'Cachorro caramelo com bandana'],
